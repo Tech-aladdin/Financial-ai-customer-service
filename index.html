@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>澄衡财务咨询 | 企业财务增长顾问</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #66747f;
+      --line: #d9e0e4;
+      --paper: #f7f9f8;
+      --white: #ffffff;
+      --green: #0e6b54;
+      --green-dark: #084737;
+      --gold: #b8842f;
+      --blue: #214a63;
+      --rose: #b65a4a;
+      --shadow: 0 20px 55px rgba(18, 32, 38, 0.13);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px clamp(20px, 5vw, 72px);
+      background: rgba(247, 249, 248, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(217, 224, 228, 0.8);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 176px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background: var(--green);
+      border-radius: 8px;
+      font-size: 20px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 3vw, 34px);
+      color: #4b5961;
+      font-size: 14px;
+    }
+
+    .nav a:hover {
+      color: var(--green);
+    }
+
+    .nav-cta,
+    .primary-btn,
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-cta,
+    .primary-btn {
+      color: var(--white);
+      background: var(--green);
+      box-shadow: 0 10px 24px rgba(14, 107, 84, 0.22);
+    }
+
+    .nav-cta:hover,
+    .primary-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .secondary-btn {
+      color: var(--green-dark);
+      background: var(--white);
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(340px, 0.78fr);
+      align-items: stretch;
+      background: var(--white);
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(48px, 7vw, 96px) clamp(20px, 6vw, 88px);
+    }
+
+    .eyebrow {
+      width: fit-content;
+      padding: 7px 10px;
+      border: 1px solid rgba(184, 132, 47, 0.42);
+      border-radius: 8px;
+      color: #7a561f;
+      background: #fff8ea;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 22px 0 18px;
+      font-size: clamp(42px, 6.1vw, 84px);
+      line-height: 1.03;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      max-width: 650px;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(17px, 1.55vw, 21px);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 680px;
+      margin-top: 58px;
+    }
+
+    .stat {
+      border-top: 2px solid var(--line);
+      padding-top: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--green-dark);
+      font-size: clamp(27px, 3vw, 42px);
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      background: #13242b;
+    }
+
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(19, 36, 43, 0.08), rgba(19, 36, 43, 0.68)),
+        url("assets/hero-consulting-meeting.png") center / cover;
+      filter: saturate(0.95);
+    }
+
+    .insight-panel {
+      position: absolute;
+      right: clamp(20px, 5vw, 56px);
+      bottom: clamp(24px, 6vw, 72px);
+      width: min(430px, calc(100% - 40px));
+      padding: 24px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .panel-value {
+      margin: 10px 0 16px;
+      color: var(--green-dark);
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .bars {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 72px 1fr 42px;
+      align-items: center;
+      gap: 10px;
+      color: #46545c;
+      font-size: 13px;
+    }
+
+    .bar-track {
+      height: 9px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: #e7ecef;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--green);
+    }
+
+    section {
+      padding: clamp(58px, 7vw, 104px) clamp(20px, 5vw, 72px);
+    }
+
+    .section-head {
+      max-width: 760px;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 12px;
+      font-size: clamp(31px, 4vw, 50px);
+      line-height: 1.14;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .services {
+      background: var(--paper);
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .service-card {
+      min-height: 260px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: 22px;
+    }
+
+    .service-card:nth-child(2) .icon {
+      background: var(--green);
+    }
+
+    .service-card:nth-child(3) .icon {
+      background: var(--gold);
+    }
+
+    .service-card:nth-child(4) .icon {
+      background: var(--rose);
+    }
+
+    .service-card h3 {
+      margin: 22px 0 10px;
+      font-size: 22px;
+      line-height: 1.25;
+    }
+
+    .service-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .method {
+      background: var(--white);
+    }
+
+    .method-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(28px, 5vw, 70px);
+      align-items: center;
+    }
+
+    .method-photo {
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .method-photo img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: var(--green-dark);
+      background: #dfeee9;
+      font-weight: 800;
+    }
+
+    .step h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cases {
+      background: #15282f;
+      color: var(--white);
+    }
+
+    .cases .section-head p {
+      color: #b8c6cc;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .case-card {
+      min-height: 250px;
+      padding: 26px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .case-card strong {
+      color: #ffd990;
+      font-size: 42px;
+      line-height: 1;
+    }
+
+    .case-card h3 {
+      margin: 18px 0 10px;
+      font-size: 22px;
+    }
+
+    .case-card p {
+      margin: 0;
+      color: #c7d3d7;
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(320px, 0.65fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+      background: var(--paper);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      color: #44545c;
+    }
+
+    .contact-item b {
+      display: block;
+      color: var(--ink);
+    }
+
+    .contact-form {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 14px 34px rgba(18, 32, 38, 0.08);
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      color: #39474e;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 11px 12px;
+      border: 1px solid #cbd5da;
+      border-radius: 8px;
+      color: var(--ink);
+      background: var(--white);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-radius: 8px;
+      color: var(--white);
+      background: var(--green);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--green-dark);
+    }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 26px clamp(20px, 5vw, 72px);
+      color: #75838b;
+      background: #101c21;
+      font-size: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .nav a:not(.nav-cta) {
+        display: none;
+      }
+
+      .hero,
+      .method-layout,
+      .contact {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+
+      .hero-visual {
+        min-height: 520px;
+      }
+
+      .service-grid,
+      .case-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 12px 16px;
+      }
+
+      .brand span {
+        max-width: 120px;
+        line-height: 1.15;
+      }
+
+      .nav-cta {
+        min-height: 40px;
+        padding: 0 12px;
+        font-size: 13px;
+      }
+
+      .hero-copy {
+        padding: 44px 18px;
+      }
+
+      .hero-stats,
+      .service-grid,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        min-height: 430px;
+      }
+
+      .insight-panel {
+        right: 16px;
+        bottom: 18px;
+        width: calc(100% - 32px);
+        padding: 18px;
+      }
+
+      .bar-row {
+        grid-template-columns: 64px 1fr 36px;
+      }
+
+      section {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="澄衡财务咨询首页">
+      <span class="brand-mark">衡</span>
+      <span>澄衡财务咨询</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#services">服务</a>
+      <a href="#method">方法</a>
+      <a href="#cases">成果</a>
+      <a href="#contact">联系</a>
+      <a class="nav-cta" href="#contact">预约诊断</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="企业财务增长顾问">
+      <div class="hero-copy">
+        <span class="eyebrow">面向成长型企业的财务咨询与经营改善</span>
+        <h1>让现金流、利润和决策节奏重新变得清晰。</h1>
+        <p>澄衡为制造、贸易、科技服务与连锁企业提供财务体系搭建、预算管控、融资准备和管理报表服务，把复杂数字翻译成可以执行的经营动作。</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#contact">获取初步方案</a>
+          <a class="secondary-btn" href="#services">查看服务范围</a>
+        </div>
+        <div class="hero-stats" aria-label="核心数据">
+          <div class="stat">
+            <strong>12+</strong>
+            <span>行业财务模型沉淀</span>
+          </div>
+          <div class="stat">
+            <strong>28%</strong>
+            <span>平均营运资金改善</span>
+          </div>
+          <div class="stat">
+            <strong>90天</strong>
+            <span>完成管理报表上线</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="insight-panel">
+          <div class="panel-label">本月经营健康度</div>
+          <div class="panel-value">86.4</div>
+          <div class="bars">
+            <div class="bar-row">
+              <span>现金流</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 88%"></div></div>
+              <span>88%</span>
+            </div>
+            <div class="bar-row">
+              <span>毛利率</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 76%; background: var(--gold)"></div></div>
+              <span>76%</span>
+            </div>
+            <div class="bar-row">
+              <span>周转率</span>
+              <div class="bar-track"><div class="bar-fill" style="width: 81%; background: var(--blue)"></div></div>
+              <span>81%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="section-head">
+        <h2>从财务合规到经营决策，一套系统接住增长压力。</h2>
+        <p>服务不是单点交付，而是围绕老板、财务负责人和业务团队共同使用的数据语言展开。</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="icon">¥</div>
+          <h3>现金流与预算管理</h3>
+          <p>搭建滚动预算、付款节奏、资金预测和预警机制，提前识别缺口与闲置资金。</p>
+        </article>
+        <article class="service-card">
+          <div class="icon">%</div>
+          <h3>利润改善诊断</h3>
+          <p>拆解产品、客户、渠道和项目毛利，定位真正影响利润的价格、成本和效率问题。</p>
+        </article>
+        <article class="service-card">
+          <div class="icon">≡</div>
+          <h3>管理报表体系</h3>
+          <p>建立月度经营看板、部门责任报表和会议机制，让管理层用同一套数据决策。</p>
+        </article>
+        <article class="service-card">
+          <div class="icon">↗</div>
+          <h3>融资与估值准备</h3>
+          <p>整理财务模型、商业预测、资金用途和尽调资料，提升融资沟通的可信度与效率。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="method" id="method">
+      <div class="method-layout">
+        <div class="method-photo">
+          <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=82" alt="财务顾问团队讨论企业经营数据">
+        </div>
+        <div>
+          <div class="section-head">
+            <h2>咨询过程更像一次经营系统体检。</h2>
+            <p>我们先弄清真实业务，再让财务工具进入日常管理，而不是只交一份厚报告。</p>
+          </div>
+          <div class="steps">
+            <article class="step">
+              <div class="step-num">01</div>
+              <div>
+                <h3>访谈与数据穿透</h3>
+                <p>梳理业务流程、账务口径、合同回款、库存与费用结构，找出数据断点。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-num">02</div>
+              <div>
+                <h3>模型与制度搭建</h3>
+                <p>建立预算、成本、现金流、利润中心与审批规则，让制度可以被执行。</p>
+              </div>
+            </article>
+            <article class="step">
+              <div class="step-num">03</div>
+              <div>
+                <h3>陪跑复盘与迭代</h3>
+                <p>参加月度经营会，跟踪指标变化，推动财务建议落到销售、采购和运营动作。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cases" id="cases">
+      <div class="section-head">
+        <h2>更少凭感觉拍板，更多用数据校准。</h2>
+        <p>以下为过往项目中的典型改善方向，具体结果会因行业、阶段和执行强度而变化。</p>
+      </div>
+      <div class="case-grid">
+        <article class="case-card">
+          <strong>42天</strong>
+          <h3>应收账款回款机制上线</h3>
+          <p>为贸易企业重设信用政策与账龄追踪，管理层每周看到风险客户和催收优先级。</p>
+        </article>
+        <article class="case-card">
+          <strong>19%</strong>
+          <h3>项目毛利率改善</h3>
+          <p>为工程服务企业拆分项目报价、人工工时和外包成本，重构报价底线。</p>
+        </article>
+        <article class="case-card">
+          <strong>3套</strong>
+          <h3>经营看板同步管理层</h3>
+          <p>为连锁企业建立门店、区域、总部三层报表，减少跨部门会议中的口径争议。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div>
+        <div class="section-head">
+          <h2>先做一次 30 分钟财务诊断。</h2>
+          <p>你可以带着现金流紧张、利润看不清、融资资料混乱或报表没人用的问题来聊。我们会在会后给出优先级建议。</p>
+        </div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="icon">☎</span>
+            <div>
+              <b>电话</b>
+              <span>400-816-9028</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="icon">✉</span>
+            <div>
+              <b>邮箱</b>
+              <span>hello@chengheng-finance.com</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="icon">⌂</span>
+            <div>
+              <b>服务范围</b>
+              <span>上海、苏州、杭州、深圳及线上远程咨询</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form">
+        <div class="field">
+          <label for="name">姓名</label>
+          <input id="name" name="name" type="text" placeholder="请输入姓名">
+        </div>
+        <div class="field">
+          <label for="phone">联系电话</label>
+          <input id="phone" name="phone" type="tel" placeholder="请输入手机号">
+        </div>
+        <div class="field">
+          <label for="need">咨询方向</label>
+          <select id="need" name="need">
+            <option>现金流与预算</option>
+            <option>利润改善</option>
+            <option>管理报表</option>
+            <option>融资准备</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">当前问题</label>
+          <textarea id="message" name="message" placeholder="简单描述企业阶段、收入规模或最急的问题"></textarea>
+        </div>
+        <button class="submit-btn" type="button">提交预约</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 澄衡财务咨询有限公司</span>
+    <span>财务咨询 · 预算管理 · 融资准备 · 管理报表</span>
+  </footer>
+</body>
+</html>

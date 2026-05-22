@@ -1,0 +1,8 @@
+/.env
+/storage/*.sqlite
+/storage/*.sqlite-*
+/storage/*.log
+/phpinfo.php
+/php phpinfo();
+/check-php.php
+/api/check-php.php
